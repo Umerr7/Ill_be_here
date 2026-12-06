@@ -1,3 +1,11 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Personal tools, and bloat
+addons/godot_super-wakatime/
+
+
+# OS junk
+.DS_Store
+Thumbs.db

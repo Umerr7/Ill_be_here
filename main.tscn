@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://c4bt335cxsumu" path="res://playerController.gd" id="1_ig7tw"]
+[ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="1_lquwl"]
+[ext_resource type="Script" uid="uid://bjm6f0gc4f53x" path="res://addons/csg_blockout/scripts/shapes/csg_arch_3d.gd" id="2_7mycd"]
+[ext_resource type="Script" uid="uid://kvbujn0cb1mf" path="res://addons/csg_blockout/scripts/shapes/csg_curved_wall_3d.gd" id="3_272bh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -27,7 +30,7 @@ albedo_color = Color(0.25621703, 0.25621703, 0, 1)
 environment = SubResource("Environment_0xm2m")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=168908592]
-transform = Transform3D(0.94801855, -0.27558234, 0.15910749, 2.7805946e-08, 0.49999994, 0.8660255, -0.31821507, -0.8210082, 0.47400925, 1.778909, 10.161239, -6.404808)
+transform = Transform3D(-0.5527374, -0.72170705, 0.4166777, 2.7805946e-08, 0.49999994, 0.8660255, -0.83335555, 0.47868472, -0.27636865, 1.778909, 10.161239, -6.404808)
 shadow_enabled = true
 
 [node name="floor" type="CSGBox3D" parent="." unique_id=475981354]
@@ -35,9 +38,30 @@ use_collision = true
 size = Vector3(44.8584, 1, 56.441406)
 material = SubResource("StandardMaterial3D_g2uji")
 
+[node name="Arch" type="CSGPolygon3D" parent="." unique_id=381718294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5, -27)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.3, 1.6, 2.2727406, 1.8070552, 2.1928203, 2, 2.0656855, 2.1656854, 1.9, 2.2928202, 1.7070552, 2.3727407, 1.5, 2.4, 1.2929448, 2.3727407, 1.1, 2.2928202, 0.93431455, 2.1656854, 0.8071797, 2, 0.72725934, 1.8070552, 0.7, 1.6, 0.7, 0)
+depth = 0.5
+material = ExtResource("1_lquwl")
+script = ExtResource("2_7mycd")
+
+[node name="CurvedWall" type="CSGPolygon3D" parent="." unique_id=568947493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, -24)
+use_collision = true
+polygon = PackedVector2Array(3, 0, 3, 3, 3.25, 3, 3.25, 0)
+mode = 1
+spin_degrees = 90.0
+spin_sides = 12
+material = ExtResource("1_lquwl")
+script = ExtResource("3_272bh")
+
 [node name="Player" parent="." unique_id=1728776393 instance=ExtResource("1_0xm2m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6920991, 0)
-friction = 25.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.50068533, 0)
+can_sprint = true
+base_speed = 3.0
+sprint_speed = 7.0
+friction = 20.0
 input_left = "left"
 input_right = "right"
 input_forward = "forward"
@@ -57,3 +81,29 @@ mesh = SubResource("CapsuleMesh_ksdoy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1216916758]
 shape = SubResource("CapsuleShape3D_ksdoy")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=768109534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.5, -2)
+use_collision = true
+size = Vector3(1, 4, 11)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=699624255]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 2.5, -7)
+use_collision = true
+size = Vector3(1, 4, 11)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1618135120]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.742277e-08, 2.5, -2)
+operation = 2
+use_collision = true
+size = Vector3(1, 4, 11)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D3" unique_id=1014448444]
+transform = Transform3D(2.2218501e-07, 2.3, -2.6139412e-07, 5.083, -1.0053619e-07, 0, -1.942403e-14, -2.0107238e-07, -2.9900002, 1.4702741e-07, -1.5, -1.1920929e-07)
+operation = 2
+sides = 18
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=559380027]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 2.5, 3)
+use_collision = true
+size = Vector3(1, 4, 11)

@@ -1,7 +1,5 @@
-# ProtoController v1.0 by Brackeys
-# CC0 License
-# Intended for rapid prototyping of first-person games.
-# Happy prototyping!
+# creature controller by umer
+# extends apon the protocontroller by brackeys, a 1st person generalised prototyping character controller
 
 extends CharacterBody3D
 
@@ -52,14 +50,18 @@ var move_speed : float = 0.0
 var freeflying : bool = false
 
 ## IMPORTANT REFERENCES
-@onready var head: Node3D = $Head
+@onready var tilt: Node3D = $CameraPivot/CameraTilt  ## for up/down tilt
+@onready var pivot: Node3D = $CameraPivot
+@onready var fox_model: Node3D = $Fox_Model
 @onready var collider: CollisionShape3D = $Collider
+@onready var anim_tree = $AnimationTree
+@onready var state_machine = anim_tree.get("parameters/playback")
 
 func _ready() -> void:
 	capture_mouse()
 	check_input_mappings()
 	look_rotation.y = rotation.y
-	look_rotation.x = head.rotation.x
+	look_rotation.x = tilt.rotation.x
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Mouse capturing
@@ -70,7 +72,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	# Look around
 	if mouse_captured and event is InputEventMouseMotion:
-		rotate_look(event.relative)
+		rotate_cam(event.relative)
 	
 	# Toggle freefly mode
 	if can_freefly and Input.is_action_just_pressed(input_freefly):
@@ -83,7 +85,7 @@ func _physics_process(delta: float) -> void:
 	# If freeflying, handle freefly and nothing else
 	if can_freefly and freeflying:
 		var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
-		var motion := (head.global_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		var motion := (tilt.global_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		motion *= freefly_speed * delta
 		move_and_collide(motion)
 		return
@@ -107,7 +109,7 @@ func _physics_process(delta: float) -> void:
 	# Apply desired movement to velocity
 	if can_move:
 		var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
-		var move_dir := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		var move_dir := (pivot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		if move_dir:
 			velocity.x = move_dir.x * move_speed
 			velocity.z = move_dir.z * move_speed
@@ -120,19 +122,35 @@ func _physics_process(delta: float) -> void:
 	
 	# Use velocity to actually move
 	move_and_slide()
+	
+	var speed = Vector2(velocity.x, velocity.z).length()
+	anim_tree["parameters/move/blend_position"] = speed
+	
+	if not is_on_floor():
+		if velocity.y > 0:
+			state_machine.travel("jump")
+		else:
+			state_machine.travel("down")
+	else:
+		state_machine.travel("move")
+	
+	
+	rotate_model(-look_rotation.y)
 
 
-## Rotate us to look around.
-## Base of controller rotates around y (left/right). Head rotates around x (up/down).
-## Modifies look_rotation based on rot_input, then resets basis and rotates by look_rotation.
-func rotate_look(rot_input : Vector2):
+func rotate_cam(rot_input : Vector2):
 	look_rotation.x -= rot_input.y * look_speed
-	look_rotation.x = clamp(look_rotation.x, deg_to_rad(-85), deg_to_rad(85))
+	look_rotation.x = clamp(look_rotation.x, deg_to_rad(-20), deg_to_rad(55))
 	look_rotation.y -= rot_input.x * look_speed
-	transform.basis = Basis()
-	rotate_y(look_rotation.y)
-	head.transform.basis = Basis()
-	head.rotate_x(look_rotation.x)
+	pivot.transform.basis = Basis()
+	pivot.rotate_y(look_rotation.y)
+	tilt.transform.basis = Basis()
+	tilt.rotate_x(look_rotation.x)
+
+func rotate_model(pivot_angle : float):
+	if Input.is_action_just_pressed("forward"):
+		fox_model.transform.basis = Basis()
+		fox_model.rotate_y(pivot_angle)
 
 
 func enable_freefly():
