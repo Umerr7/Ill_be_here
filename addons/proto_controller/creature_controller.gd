@@ -27,6 +27,8 @@ extends CharacterBody3D
 @export var freefly_speed : float = 25.0
 ## How fast should the character slow down
 @export var friction : float = 1.0
+## turn speed
+@export var turn_speed : float = 0.1
 
 @export_group("Input Actions")
 ## Name of Input Action to move Left.
@@ -48,12 +50,13 @@ var mouse_captured : bool = false
 var look_rotation : Vector2
 var move_speed : float = 0.0
 var freeflying : bool = false
+var speed : float
 
 ## IMPORTANT REFERENCES
 @onready var tilt: Node3D = $CameraPivot/CameraTilt  ## for up/down tilt
 @onready var pivot: Node3D = $CameraPivot
-@onready var fox_model: Node3D = $Fox_Model
-@onready var collider: CollisionShape3D = $Collider
+@onready var fox_model: Node3D = $FoxModel
+@onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var anim_tree = $AnimationTree
 @onready var state_machine = anim_tree.get("parameters/playback")
 
@@ -123,7 +126,7 @@ func _physics_process(delta: float) -> void:
 	# Use velocity to actually move
 	move_and_slide()
 	
-	var speed = Vector2(velocity.x, velocity.z).length()
+	speed = Vector2(velocity.x, velocity.z).length()
 	anim_tree["parameters/move/blend_position"] = speed
 	
 	if not is_on_floor():
@@ -135,7 +138,7 @@ func _physics_process(delta: float) -> void:
 		state_machine.travel("move")
 	
 	
-	rotate_model(-look_rotation.y)
+	rotate_model(atan2(velocity.x, velocity.z), delta)
 
 
 func rotate_cam(rot_input : Vector2):
@@ -147,11 +150,9 @@ func rotate_cam(rot_input : Vector2):
 	tilt.transform.basis = Basis()
 	tilt.rotate_x(look_rotation.x)
 
-func rotate_model(pivot_angle : float):
-	if Input.is_action_just_pressed("forward"):
-		fox_model.transform.basis = Basis()
-		fox_model.rotate_y(pivot_angle)
-
+func rotate_model(target_angle : float, delta: float):
+	if speed > 1:
+		fox_model.rotation.y = lerp_angle(fox_model.rotation.y, target_angle, turn_speed * delta)
 
 func enable_freefly():
 	collider.disabled = true
