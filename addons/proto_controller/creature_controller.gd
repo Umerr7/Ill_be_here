@@ -23,6 +23,8 @@ extends CharacterBody3D
 @export var jump_velocity : float = 4.5
 ## How fast do we run?
 @export var sprint_speed : float = 10.0
+## how fast the character speeds up
+@export var acceleration : float = 2.0
 ## How fast do we freefly?
 @export var freefly_speed : float = 25.0
 ## How fast should the character slow down
@@ -108,14 +110,14 @@ func _physics_process(delta: float) -> void:
 			move_speed = sprint_speed
 	else:
 		move_speed = base_speed
-
+	
 	# Apply desired movement to velocity
 	if can_move:
 		var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
 		var move_dir := (pivot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		if move_dir:
-			velocity.x = move_dir.x * move_speed
-			velocity.z = move_dir.z * move_speed
+			velocity.x = move_toward(velocity.x, move_dir.x * move_speed, acceleration * delta)
+			velocity.z = move_toward(velocity.z, move_dir.z * move_speed, acceleration * delta)
 		else:
 			velocity.x = move_toward(velocity.x, 0, friction * delta)
 			velocity.z = move_toward(velocity.z, 0, friction * delta)
@@ -143,7 +145,7 @@ func _physics_process(delta: float) -> void:
 
 func rotate_cam(rot_input : Vector2):
 	look_rotation.x -= rot_input.y * look_speed
-	look_rotation.x = clamp(look_rotation.x, deg_to_rad(-20), deg_to_rad(55))
+	look_rotation.x = clamp(look_rotation.x, deg_to_rad(-45), deg_to_rad(20)) ##maybe switch to -40 
 	look_rotation.y -= rot_input.x * look_speed
 	pivot.transform.basis = Basis()
 	pivot.rotate_y(look_rotation.y)
@@ -151,7 +153,7 @@ func rotate_cam(rot_input : Vector2):
 	tilt.rotate_x(look_rotation.x)
 
 func rotate_model(target_angle : float, delta: float):
-	if speed > 1:
+	if speed > 0.1:
 		fox_model.rotation.y = lerp_angle(fox_model.rotation.y, target_angle, turn_speed * delta)
 
 func enable_freefly():

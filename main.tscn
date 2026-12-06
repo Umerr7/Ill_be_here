@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bx2dfpbrd3i6s"]
 
-[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/creature.tscn" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://c4bt335cxsumu" path="res://playerController.gd" id="1_ig7tw"]
 [ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="1_lquwl"]
 [ext_resource type="Script" uid="uid://bjm6f0gc4f53x" path="res://addons/csg_blockout/scripts/shapes/csg_arch_3d.gd" id="2_7mycd"]
@@ -60,7 +60,7 @@ script = ExtResource("3_272bh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.50068533, 0)
 can_sprint = true
 base_speed = 3.0
-sprint_speed = 7.0
+sprint_speed = 8.0
 friction = 20.0
 input_left = "left"
 input_right = "right"
