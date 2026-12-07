@@ -134,6 +134,11 @@ func _physics_process(delta: float) -> void:
 	speed = Vector2(velocity.x, velocity.z).length()
 	anim_tree["parameters/move/blend_position"] = speed
 	
+	if speed > 0.1 or not is_on_floor():
+		if(state_machine.get_current_node() == "butterfly" or state_machine.get_current_node() == "look" ):
+			state_machine.start("move")
+	
+	
 	if not is_on_floor():
 		if velocity.y > 0:
 			state_machine.travel("jump")
@@ -156,9 +161,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		time_elapsed = 0
 	
-	if speed > 0.1:
-		if(state_machine.get_current_node() == "butterfly" or state_machine.get_current_node() == "look" ):
-			state_machine.start("move")
+
 
 
 func rotate_cam(rot_input : Vector2):
