@@ -31,8 +31,12 @@ extends CharacterBody3D
 @export var friction : float = 1.0
 ## turn speed
 @export var turn_speed : float = 0.1
+## tilt speed on slopes
+@export var slope_tilt_speed : float = 6
 ## time for idle animation to play
 @export var idle_countdown : int = 5
+## gravity multiplied when falling
+@export var falling_gravity_multiplier : float = 2
 
 @export_group("Input Actions")
 ## Name of Input Action to move Left.
@@ -56,14 +60,19 @@ var move_speed : float = 0.0
 var freeflying : bool = false
 var speed : float
 var time_elapsed : float
+var still_threshold : float = 0.1
 
 ## IMPORTANT REFERENCES
 @onready var tilt: Node3D = $CameraPivot/CameraTilt  ## for up/down tilt
 @onready var pivot: Node3D = $CameraPivot
 @onready var fox_model: Node3D = $FoxModel
+@onready var slope_tilt_object: Node3D  = $FoxModel/SlopeTilt
 @onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var anim_tree = $AnimationTree
 @onready var state_machine = anim_tree.get("parameters/playback")
+@onready var raycast_front: RayCast3D = $FoxModel/RayCastFront
+@onready var raycast_back: RayCast3D = $FoxModel/RayCastBack
+
 
 func _ready() -> void:
 	capture_mouse()
@@ -101,7 +110,10 @@ func _physics_process(delta: float) -> void:
 	# Apply gravity to velocity
 	if has_gravity:
 		if not is_on_floor():
-			velocity += get_gravity() * delta
+			if velocity.y > 0:
+				velocity += get_gravity() * delta
+			else:
+				velocity += get_gravity() * falling_gravity_multiplier * delta
 
 	# Apply jumping
 	if can_jump:
@@ -126,15 +138,18 @@ func _physics_process(delta: float) -> void:
 			velocity.z = move_toward(velocity.z, 0, friction * delta)
 	else:
 		velocity.x = 0
-		velocity.y = 0
+		velocity.z = 0
 	
 	# Use velocity to actually move
 	move_and_slide()
 	
+	
+		
+	
 	speed = Vector2(velocity.x, velocity.z).length()
 	anim_tree["parameters/move/blend_position"] = speed
 	
-	if speed > 0.1 or not is_on_floor():
+	if speed > still_threshold or not is_on_floor():
 		if(state_machine.get_current_node() == "butterfly" or state_machine.get_current_node() == "look" ):
 			state_machine.start("move")
 	
@@ -150,10 +165,14 @@ func _physics_process(delta: float) -> void:
 	
 	rotate_model(atan2(velocity.x, velocity.z), delta)
 	
+	var target_tilt = -atan2(raycast_front.get_collision_point().y - raycast_back.get_collision_point().y, raycast_front.position.z - raycast_back.position.z)
+	target_tilt = clamp(target_tilt, rad_to_deg(-30), rad_to_deg(30))
+	tilt_model(target_tilt, delta)
+	
 	
 	##checking time elapsed since no movement to play idle animation
 	
-	if speed <= 0.01:
+	if speed <= still_threshold and state_machine.get_current_node() == "move": 
 		time_elapsed = time_elapsed + delta
 		if time_elapsed >= idle_countdown:
 			idling_anim()
@@ -161,7 +180,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		time_elapsed = 0
 	
-
+	
+	
 
 
 func rotate_cam(rot_input : Vector2):
@@ -174,9 +194,13 @@ func rotate_cam(rot_input : Vector2):
 	tilt.rotate_x(look_rotation.x)
 
 func rotate_model(target_angle : float, delta: float):
-	if speed > 0.1:
+	if speed > still_threshold:
 		fox_model.rotation.y = lerp_angle(fox_model.rotation.y, target_angle, turn_speed * delta)
 
+func tilt_model(target_angle: float, delta: float):
+	if raycast_front.is_colliding() and raycast_back.is_colliding():
+		slope_tilt_object.rotation.x = lerp_angle(slope_tilt_object.rotation.x, target_angle, slope_tilt_speed * delta)
+	
 func idling_anim():
 	var choice = round(randf_range(0,1))
 	if choice == 1:
