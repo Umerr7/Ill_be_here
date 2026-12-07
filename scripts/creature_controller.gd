@@ -13,6 +13,9 @@ extends CharacterBody3D
 @export var can_sprint : bool = false
 ## Can we press to enter freefly mode (noclip)?
 @export var can_freefly : bool = false
+## roll on slopes
+@export var can_roll : bool = false
+
 
 @export_group("Speeds")
 ## Look around rotation speed.
@@ -33,6 +36,8 @@ extends CharacterBody3D
 @export var turn_speed : float = 0.1
 ## tilt speed on slopes
 @export var slope_tilt_speed : float = 6
+## roll speed on slopes
+@export var slope_roll_speed : float = 6
 ## time for idle animation to play
 @export var idle_countdown : int = 5
 ## gravity multiplied when falling
@@ -72,7 +77,8 @@ var still_threshold : float = 0.1
 @onready var state_machine = anim_tree.get("parameters/playback")
 @onready var raycast_front: RayCast3D = $FoxModel/RayCastFront
 @onready var raycast_back: RayCast3D = $FoxModel/RayCastBack
-
+@onready var raycast_left: RayCast3D = $FoxModel/RayCastLeft
+@onready var raycast_right: RayCast3D = $FoxModel/RayCastRight
 
 func _ready() -> void:
 	capture_mouse()
@@ -162,16 +168,22 @@ func _physics_process(delta: float) -> void:
 	else:
 		state_machine.travel("move")
 	
+	## rotation on yaw when player moves and camera is facing a different direction
+	yaw_model(atan2(velocity.x, velocity.z), delta)
 	
-	rotate_model(atan2(velocity.x, velocity.z), delta)
-	
+	## rotaton on pitch when player is on a slope
 	var target_tilt = -atan2(raycast_front.get_collision_point().y - raycast_back.get_collision_point().y, raycast_front.position.z - raycast_back.position.z)
-	target_tilt = clamp(target_tilt, rad_to_deg(-30), rad_to_deg(30))
-	tilt_model(target_tilt, delta)
+	target_tilt = clamp(target_tilt, deg_to_rad(-30), deg_to_rad(30))
+	pitch_model(target_tilt, delta)
 	
+	
+	## rotaton on roll when player is on a slope
+	if can_roll:
+		var target_roll = atan2(raycast_left.get_collision_point().y - raycast_right.get_collision_point().y, raycast_left.position.x - raycast_right.position.x)
+		target_roll = clamp(target_roll, deg_to_rad(-15), deg_to_rad(15))
+		roll_model(target_roll, delta)
 	
 	##checking time elapsed since no movement to play idle animation
-	
 	if speed <= still_threshold and state_machine.get_current_node() == "move": 
 		time_elapsed = time_elapsed + delta
 		if time_elapsed >= idle_countdown:
@@ -193,13 +205,18 @@ func rotate_cam(rot_input : Vector2):
 	tilt.transform.basis = Basis()
 	tilt.rotate_x(look_rotation.x)
 
-func rotate_model(target_angle : float, delta: float):
+func yaw_model(target_angle : float, delta: float):
 	if speed > still_threshold:
 		fox_model.rotation.y = lerp_angle(fox_model.rotation.y, target_angle, turn_speed * delta)
 
-func tilt_model(target_angle: float, delta: float):
+func pitch_model(target_angle: float, delta: float):
 	if raycast_front.is_colliding() and raycast_back.is_colliding():
 		slope_tilt_object.rotation.x = lerp_angle(slope_tilt_object.rotation.x, target_angle, slope_tilt_speed * delta)
+	
+func roll_model(target_angle: float, delta: float):
+	if raycast_right.is_colliding() and raycast_left.is_colliding():
+		slope_tilt_object.rotation.z = lerp_angle(slope_tilt_object.rotation.z, target_angle, slope_roll_speed * delta)
+	
 	
 func idling_anim():
 	var choice = round(randf_range(0,1))
