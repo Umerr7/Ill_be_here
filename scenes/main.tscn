@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bx2dfpbrd3i6s"]
 
-[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/creature.tscn" id="1_0xm2m"]
-[ext_resource type="Script" uid="uid://c4bt335cxsumu" path="res://playerController.gd" id="1_ig7tw"]
-[ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="1_lquwl"]
-[ext_resource type="Script" uid="uid://bjm6f0gc4f53x" path="res://addons/csg_blockout/scripts/shapes/csg_arch_3d.gd" id="2_7mycd"]
-[ext_resource type="Script" uid="uid://kvbujn0cb1mf" path="res://addons/csg_blockout/scripts/shapes/csg_curved_wall_3d.gd" id="3_272bh"]
+[ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="1_tbgi4"]
+[ext_resource type="Script" uid="uid://bjm6f0gc4f53x" path="res://addons/csg_blockout/scripts/shapes/csg_arch_3d.gd" id="2_tefeu"]
+[ext_resource type="Script" uid="uid://kvbujn0cb1mf" path="res://addons/csg_blockout/scripts/shapes/csg_curved_wall_3d.gd" id="3_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://scenes/creature.tscn" id="4_tipki"]
+[ext_resource type="Script" uid="uid://c4bt335cxsumu" path="res://scripts/playerController.gd" id="5_85g3d"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -43,8 +43,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5, -27)
 use_collision = true
 polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.3, 1.6, 2.2727406, 1.8070552, 2.1928203, 2, 2.0656855, 2.1656854, 1.9, 2.2928202, 1.7070552, 2.3727407, 1.5, 2.4, 1.2929448, 2.3727407, 1.1, 2.2928202, 0.93431455, 2.1656854, 0.8071797, 2, 0.72725934, 1.8070552, 0.7, 1.6, 0.7, 0)
 depth = 0.5
-material = ExtResource("1_lquwl")
-script = ExtResource("2_7mycd")
+material = ExtResource("1_tbgi4")
+script = ExtResource("2_tefeu")
 
 [node name="CurvedWall" type="CSGPolygon3D" parent="." unique_id=568947493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, -24)
@@ -53,10 +53,10 @@ polygon = PackedVector2Array(3, 0, 3, 3, 3.25, 3, 3.25, 0)
 mode = 1
 spin_degrees = 90.0
 spin_sides = 12
-material = ExtResource("1_lquwl")
-script = ExtResource("3_272bh")
+material = ExtResource("1_tbgi4")
+script = ExtResource("3_o6xl0")
 
-[node name="Player" parent="." unique_id=1728776393 instance=ExtResource("1_0xm2m")]
+[node name="Player" parent="." unique_id=1728776393 instance=ExtResource("4_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.50068533, 0)
 can_sprint = true
 base_speed = 3.0
@@ -73,7 +73,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3715024, 11.922006)
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=603111926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5311246, 0)
 visible = false
-script = ExtResource("1_ig7tw")
+script = ExtResource("5_85g3d")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=38933041]
 mesh = SubResource("CapsuleMesh_ksdoy")

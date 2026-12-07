@@ -155,6 +155,10 @@ func _physics_process(delta: float) -> void:
 			time_elapsed = 0
 	else:
 		time_elapsed = 0
+	
+	if speed > 0.1:
+		if(state_machine.get_current_node() == "butterfly" or state_machine.get_current_node() == "look" ):
+			state_machine.start("move")
 
 
 func rotate_cam(rot_input : Vector2):

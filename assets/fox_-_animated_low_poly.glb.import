@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dcyjt5k0eu5c3"
-path="res://.godot/imported/fox_-_animated_low_poly.glb-f53a03f2f79b416b40ec18ca015e99f6.scn"
+path="res://.godot/imported/fox_-_animated_low_poly.glb-3a0eeda01000ebf35dd2ddf2eec20683.scn"
 
 [deps]
 
-source_file="res://addons/fox_-_animated_low_poly.glb"
-dest_files=["res://.godot/imported/fox_-_animated_low_poly.glb-f53a03f2f79b416b40ec18ca015e99f6.scn"]
+source_file="res://assets/fox_-_animated_low_poly.glb"
+dest_files=["res://.godot/imported/fox_-_animated_low_poly.glb-3a0eeda01000ebf35dd2ddf2eec20683.scn"]
 
 [params]
 

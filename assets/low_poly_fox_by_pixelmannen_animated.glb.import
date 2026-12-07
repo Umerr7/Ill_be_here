@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://btsavhd8361bg"
-path="res://.godot/imported/animundo-fox.glb-b3274181178d1711d7f54eac37afe342.scn"
+uid="uid://u0flwd1ojfbo"
+path="res://.godot/imported/low_poly_fox_by_pixelmannen_animated.glb-5f0bd4e75b84671618f0514a31fa142b.scn"
 
 [deps]
 
-source_file="res://addons/animundo-fox.glb"
-dest_files=["res://.godot/imported/animundo-fox.glb-b3274181178d1711d7f54eac37afe342.scn"]
+source_file="res://assets/low_poly_fox_by_pixelmannen_animated.glb"
+dest_files=["res://.godot/imported/low_poly_fox_by_pixelmannen_animated.glb-5f0bd4e75b84671618f0514a31fa142b.scn"]
 
 [params]
 

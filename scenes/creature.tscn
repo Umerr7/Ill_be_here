@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bs72ogkvdd7d6"]
 
-[ext_resource type="Script" uid="uid://yh18vnt5bbt6" path="res://addons/proto_controller/creature_controller.gd" id="1_ucva2"]
-[ext_resource type="PackedScene" uid="uid://dcyjt5k0eu5c3" path="res://addons/fox_-_animated_low_poly.glb" id="2_wr06p"]
+[ext_resource type="Script" uid="uid://yh18vnt5bbt6" path="res://scripts/creature_controller.gd" id="1_ucva2"]
+[ext_resource type="PackedScene" uid="uid://dcyjt5k0eu5c3" path="res://assets/fox_-_animated_low_poly.glb" id="2_wr06p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ksdoy"]
 height = 1.3886719
@@ -84,7 +84,7 @@ states/look/position = Vector2(589.19543, -15.723932)
 states/move/node = SubResource("AnimationNodeBlendSpace1D_ujot4")
 states/move/position = Vector2(471.33334, 100.77777)
 transitions = ["move", "jump", SubResource("AnimationNodeStateMachineTransition_1tksx"), "jump", "move", SubResource("AnimationNodeStateMachineTransition_ths8c"), "Start", "move", SubResource("AnimationNodeStateMachineTransition_x436g"), "jump", "down", SubResource("AnimationNodeStateMachineTransition_q1ipm"), "down", "move", SubResource("AnimationNodeStateMachineTransition_ue3g7"), "move", "butterfly", SubResource("AnimationNodeStateMachineTransition_ycx3r"), "move", "look", SubResource("AnimationNodeStateMachineTransition_n00jn"), "look", "move", SubResource("AnimationNodeStateMachineTransition_2k1ot"), "butterfly", "move", SubResource("AnimationNodeStateMachineTransition_xj45j"), "move", "down", SubResource("AnimationNodeStateMachineTransition_d4fgi")]
-graph_offset = Vector2(-94.919586, -111.72393)
+graph_offset = Vector2(-94.919586, -16.594227)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5hfox"]
 vertex_color_use_as_albedo = true
@@ -122,7 +122,48 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 
 [node name="Rotation_Object" parent="FoxModel" unique_id=2041927906 instance=ExtResource("2_wr06p")]
 
-[node name="Object_9" parent="FoxModel/Rotation_Object/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D" parent_id_path=PackedInt32Array(2041927906, 294393900) index="0" unique_id=1315861196]
+[node name="Skeleton3D" parent="FoxModel/Rotation_Object/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6" parent_id_path=PackedInt32Array(2041927906, 1106269892) index="0" unique_id=1106326537]
+bones/3/position = Vector3(2.8135263e-09, 0.5682554, -0.39460686)
+bones/4/rotation = Quaternion(0.652342, 0.021497704, -0.01695549, 0.75743)
+bones/5/rotation = Quaternion(0.33318004, -0.0036032652, 0.060949653, 0.9408843)
+bones/6/rotation = Quaternion(-0.4374134, 0.019472407, 0.009986525, 0.8989943)
+bones/7/rotation = Quaternion(-0.32035372, 0.0220879, -0.034303367, 0.946419)
+bones/8/rotation = Quaternion(0.79290175, -0.018560369, 0.015210604, 0.60887676)
+bones/9/rotation = Quaternion(0.17495677, -0.0051784324, -0.03247811, 0.9840267)
+bones/10/rotation = Quaternion(-0.42868692, -0.019559603, -0.00978519, 0.90318835)
+bones/11/rotation = Quaternion(-0.32306775, 0.003583732, 0.02358659, 0.9460752)
+bones/12/position = Vector3(0.0021445695, 0.1159377, 4.0260983e-07)
+bones/12/rotation = Quaternion(0.9995478, -0.030073315, 2.2729739e-05, 1.5270683e-06)
+bones/13/rotation = Quaternion(-0.308438, -0.003138647, -0.031112473, 0.9507303)
+bones/14/rotation = Quaternion(-0.053807624, -0.0026618568, -0.043229416, 0.99761164)
+bones/15/rotation = Quaternion(0.03137264, 0.013369626, -0.3102091, 0.95005655)
+bones/16/rotation = Quaternion(-0.088164665, -0.0018860623, -0.1006152, 0.99100965)
+bones/17/rotation = Quaternion(0.059465542, 0.0005061545, -0.008492369, 0.99819416)
+bones/17/scale = Vector3(0.9999998, 0.99809104, 1)
+bones/18/rotation = Quaternion(-0.03450451, 1.5785776e-05, 0.00045723852, 0.99940443)
+bones/20/position = Vector3(0.02426656, 0.7050304, -0.05521696)
+bones/20/rotation = Quaternion(-0.4597689, 2.1172514e-07, 1.0961752e-07, 0.8880387)
+bones/21/rotation = Quaternion(-0.049610864, 0.0018488842, 0.0016585466, 0.9987655)
+bones/22/rotation = Quaternion(-0.31762937, -0.5448848, -0.09711519, 0.7699226)
+bones/23/rotation = Quaternion(-0.004930499, -0.019330474, -0.033908848, 0.99922585)
+bones/24/rotation = Quaternion(-0.33822066, 0.55880976, 0.07190467, 0.75376934)
+bones/25/rotation = Quaternion(-0.0017802127, 0.013652042, 0.014844444, 0.9997951)
+bones/26/scale = Vector3(0.70000017, 0.7, 1.0000002)
+bones/27/scale = Vector3(0.7000001, 0.69999987, 0.9999999)
+bones/28/rotation = Quaternion(0.5676317, 2.6513191e-11, 1.4140385e-10, 0.82328266)
+bones/31/rotation = Quaternion(-0.15997438, 0.0019075818, -0.029227719, 0.9866866)
+bones/32/rotation = Quaternion(0.7955118, 0.20386873, 0.017740699, 0.57033664)
+bones/33/rotation = Quaternion(0.16414286, -0.07982356, 0.31288582, 0.93208796)
+bones/34/rotation = Quaternion(-0.36230227, 0.07966561, -0.061342657, 0.9266217)
+bones/35/rotation = Quaternion(-0.31339496, 0.21732013, -0.13267367, 0.9148515)
+bones/36/rotation = Quaternion(0.7971856, -0.20392035, -0.017141571, 0.56799453)
+bones/37/rotation = Quaternion(0.024771413, 0.21558435, -0.3023712, 0.9281603)
+bones/37/scale = Vector3(0.9999998, 0.99999946, 0.9999994)
+bones/38/rotation = Quaternion(-0.31794062, -0.08108404, 0.053831153, 0.94310206)
+bones/38/scale = Vector3(0.9999997, 1.0000007, 1.0000005)
+bones/39/rotation = Quaternion(-0.22186889, -0.219753, 0.12165426, 0.9421694)
+
+[node name="Object_9" parent="FoxModel/Rotation_Object/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D" index="0" unique_id=1626368971]
 surface_material_override/0 = SubResource("StandardMaterial3D_5hfox")
 
 [editable path="FoxModel/Rotation_Object"]
