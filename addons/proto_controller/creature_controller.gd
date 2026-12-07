@@ -31,6 +31,8 @@ extends CharacterBody3D
 @export var friction : float = 1.0
 ## turn speed
 @export var turn_speed : float = 0.1
+## time for idle animation to play
+@export var idle_countdown : int = 5
 
 @export_group("Input Actions")
 ## Name of Input Action to move Left.
@@ -53,6 +55,7 @@ var look_rotation : Vector2
 var move_speed : float = 0.0
 var freeflying : bool = false
 var speed : float
+var time_elapsed : float
 
 ## IMPORTANT REFERENCES
 @onready var tilt: Node3D = $CameraPivot/CameraTilt  ## for up/down tilt
@@ -141,6 +144,17 @@ func _physics_process(delta: float) -> void:
 	
 	
 	rotate_model(atan2(velocity.x, velocity.z), delta)
+	
+	
+	##checking time elapsed since no movement to play idle animation
+	
+	if speed <= 0.01:
+		time_elapsed = time_elapsed + delta
+		if time_elapsed >= idle_countdown:
+			idling_anim()
+			time_elapsed = 0
+	else:
+		time_elapsed = 0
 
 
 func rotate_cam(rot_input : Vector2):
@@ -155,6 +169,13 @@ func rotate_cam(rot_input : Vector2):
 func rotate_model(target_angle : float, delta: float):
 	if speed > 0.1:
 		fox_model.rotation.y = lerp_angle(fox_model.rotation.y, target_angle, turn_speed * delta)
+
+func idling_anim():
+	var choice = round(randf_range(0,1))
+	if choice == 1:
+		state_machine.travel("butterfly")
+	else:
+		state_machine.travel("look")
 
 func enable_freefly():
 	collider.disabled = true

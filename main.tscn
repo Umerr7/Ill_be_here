@@ -60,7 +60,6 @@ script = ExtResource("3_272bh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.50068533, 0)
 can_sprint = true
 base_speed = 3.0
-sprint_speed = 8.0
 friction = 20.0
 input_left = "left"
 input_right = "right"
