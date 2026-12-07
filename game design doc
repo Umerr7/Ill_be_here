@@ -1,0 +1,89 @@
+cute small animal: snow fox
+
+you spawn in the snow, limp, with blood splatter on the snow and the blood effects on screen
+
+the snowfall increases
+
+you see a cabin with warm lighting at a distance
+
+you start limping towards it
+
+before you can make it, your body stops moving
+
+the screen dims
+
+you wake up inside the cabin with bandages on you.. you go a little further and you see a young (20 yr old) girl on the bed. 
+
+she says "omg your awake" "how do you feel" and what not - she pets you.
+
+the screen blacks once again
+
+cue some exposition: the girl is nia
+she decided to live in a cabin in the woods cuz she thought the solution to all her problems was a hut in the wood
+at the peak of winter, her truck broke down, and she recently got very sick
+she decides to take you in even though she doesnt really have many resources. (what if nia decided to come to the cabin, cuz she has cancer? would that be too on the nose)
+(a possible way for the cancer: Let her early lore stay vague ("I thought if I got away from everything, it'd all get quieter"), then reveal on day 2 or 3 that she came here after her diagnosis.)
+(it doesnt need to be cancer wese.. the point im making is that she came to the cabin cuz she was sick and she has no chance of survival maybe?)
+
+the screen comes back again. you can tell its a while later. your wounds have healed, the character can now move.
+
+the gameplay loop is simple. you have nia on the bed, you can interact with her, and she reveals some lore about her, and her reaction to all your efforts as you keep playing.
+
+the first time you talk to her, she says something very kind (like "im so happy you decided to stay here with me, its so nice having someone around, i didnt realise i would feel this lonely, feel free to think of this as your home.. although very soon we'll run out of kindling for the fire if the storm keeps up". the player is left to their devices after that interaction. you can interact with her again, and she will say something else.. maybe about her illness or whatever, but you cant progress the lore just spamming interactions with her.
+
+you can also leave the cabin. since theres a snowstorm going on, you can only leave for a small time. there will be a bar for frost or smth. and there can be stuff outside that heals you or whatever
+
+i would like for the game to be procedurally generated but i dont know if that would be that helpful 
+
+you go out to collect some wood for the campfire, if you get too greedy you die. when you return you can rekindle the fire. then you have to interact with nia again. she initially gets angry and worried. and scolds you for doing it. and then she mentions that she checked the radio station alerts and they said the storm would end in 3 days. she hopes the amount of kindle you collected is sufficient for that time.
+
+you try to exit the cabin again in search for more wood, but when you interact with the door, nia scolds you and prevents you from leaving.
+
+you have to interact with your bed which makes you heal. the screen fades black, *1 day later*
+
+you interact with nia again, and she gives you some lore. you can check the status of the fire again, its probably low. you try to leave the cabin again. nia does not stop you. (if its lower than a certain threshold nia does not stop you, theres no way to collect enough kindle on the first run to be able to last for 2 days). if you do not decide to go and try to sleep again you get a warning mark saying "if you go to rest right now, the fire will exhaust" 
+
+you can do another run. this time around, there should be more mechanics revealed.. maybe this time nia stops you and reluctantly offers you an item you can use to make your expedition easier (its reluctant because she doesnt want you to leave)
+
+once you come back, nia is super happy. she is hopeful that the kindle shall last till tomorrow, and the snowstorm will end by tomorrow too.
+
+you can finally rest
+
+*scren fades*
+*1 day later*
+
+you check the fire, there is enough kindle. you can interact with nia, she gives you some lore. you try to leave to collect more kindling, nia stops you. she tells you we have enough, and that the storm should settle by tonight
+
+all you can do is go to rest again
+
+*screen fades*
+*1 day later*
+
+you check the fire, the kindle is low. you look through the window, even inside you can honestly tell without checking the window, the storm is somehow even stronger now. you interact with nia and the dialogue is a little scary. she has lost hope. 
+
+the screen dims once again. 
+(her cancer has gotten worse), 
+some sort of cool- non suspension of disbelief breaking- way to show the creatures thoughts or for him to speak. it says:
+"I can't fix this. But I'm not going anywhere." Then my name. then the title and end credit screen with a little "continue button" to develop the story further and continue the game. but this can be the point where most people stop playing. thats fine. this is a good enough ending. the rest can just be a a gameplay loop, moreso about learning more about nia, and doing more runs in the world - think hades. 
+ 
+what if: after finishing her dialogue, the scren dims, it points out: the storm is getting worse, her illness is advancing, and nia is losing hope.
+the screen fades back in and shows you have one last action: press the comfort button. the player climbs onto the bed and lie down next to her
+
+the screen fades back once again. "I can't fix this. But I'm not going anywhere." Then my name. then the title and end credit screen
+
+ORR. the camera pans, it shows the campfire, small but still burning, nias hands rest on the creature, it shows the calender maybe, and then it shows the window. the words "I can't fix this. But I'm not going anywhere." fog on the window. and then the title card plays 
+
+
+
+notes:
+
+player dies: no game over, instead the fox wakes up once again near the campfire. maybe it could be because nia saved you idk. but you lose the wood.
+
+Gate the lore. Give each day one or two real lines, then idle responses ("she's dozing," "she scratches behind your ears"). That stops spamming and makes her feel alive.
+
+Day 3 is your best day. Nothing to collect and nowhere to go is exactly what a lot of treatment feels like. Let the player curl up near her, and give her the warmest, most personal lore here. The false hope ("the storm should settle tonight") then hits harder the next morning.
+
+Choose cameras that hide detail
+Low-poly models look worst in close-up. Use a pulled-back third-person camera outside, and fixed, framed angles inside the cabin, like a stage play. They're easier to light, and they look cinematic.
+
+
