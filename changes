@@ -1,0 +1,35 @@
+gameplan for tomorrow   :
+ 
+
+- work on the idle animation and fix the associated problems
+- make the animations look and feel good cuz currently they dont
+- work on a few of the other things claude talked about like jumping but dont spend too much time - just make a list of things to get to, we can polish and make it feel better later, finish the game for now
+- wood pick up mechanic
+- nia and bed
+- day and night cycle
+- frost meter
+- stamina meter
+- game world
+
+
+ 
+
+- add sticks and then a stick pick up mechanic
+- 1 hour or less to create a CFG world and learn how to use the terrain3d tool
+- probably start finding assets for the game world, and start putting em in
+- find a nia model and put her in the game
+- make dialogue and interactions work
+- limited sprint? sprint bar.
+- make the collider on the fox character better
+
+- when you go into the house the camera should come closer up to the cat on the x axis
+
+
+- handle direction and speed separately: Instead of easing velocity as a whole, track two things yourself:
+The heading: an angle (the direction the fox is going). Each frame, turn it toward the input direction at a turn rate.
+The speed: a number. Each frame, ease it toward move_speed with acceleration, or toward 0 with friction when there's no input.
+What you get:
+Turning doesn't lose speed, because it's just changing an angle. The fox curves around instead of cutting through the middle.
+A U-turn becomes an arc, a wide loop through the snow. That looks right for a heavy animal and very wrong for a robot.
+You control the turn rate directly. For a heavy feel, make it lower while sprinting: walking can turn tightly, while sprinting makes wide, committed turns. Something like interpolating between a walk turn rate and a sprint turn rate based on speed.
+The model's rotation becomes simpler. The fox just faces the heading, and you don't need atan2 on velocity any more.
