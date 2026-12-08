@@ -15,7 +15,8 @@ extends CharacterBody3D
 @export var can_freefly : bool = false
 ## roll on slopes
 @export var can_roll : bool = false
-
+## should the camera lag
+@export var camera_lag : bool = false
 
 @export_group("Speeds")
 ## Look around rotation speed.
@@ -30,6 +31,10 @@ extends CharacterBody3D
 @export var acceleration : float = 2.0
 ## How fast do we freefly?
 @export var freefly_speed : float = 25.0
+## camera follow speed
+@export var camera_follow_speed : float = 20
+## should the camera have a lead on the player (it zooms out after every movement)
+@export var camera_lead_multiplier : float = 1;
 ## How fast should the character slow down
 @export var friction : float = 1.0
 ## turn speed
@@ -59,6 +64,7 @@ extends CharacterBody3D
 ## Name of Input Action to toggle freefly mode.
 @export var input_freefly : String = "freefly"
 
+
 var mouse_captured : bool = false
 var look_rotation : Vector2
 var move_speed : float = 0.0
@@ -70,6 +76,7 @@ var still_threshold : float = 0.1
 ## IMPORTANT REFERENCES
 @onready var tilt: Node3D = $CameraPivot/CameraTilt  ## for up/down tilt
 @onready var pivot: Node3D = $CameraPivot
+@onready var spring_arm: SpringArm3D = $CameraPivot/CameraTilt/SpringArm3D
 @onready var fox_model: Node3D = $FoxModel
 @onready var slope_tilt_object: Node3D  = $FoxModel/SlopeTilt
 @onready var collider: CollisionShape3D = $CollisionShape3D
@@ -85,6 +92,7 @@ func _ready() -> void:
 	check_input_mappings()
 	look_rotation.y = rotation.y
 	look_rotation.x = tilt.rotation.x
+	pivot.top_level = true
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Mouse capturing
@@ -149,7 +157,15 @@ func _physics_process(delta: float) -> void:
 	# Use velocity to actually move
 	move_and_slide()
 	
-	
+	## make camera follow player since currently top_level is set to true
+	if camera_lag:
+		var horizontal_velocity = Vector3(velocity.x, 0, velocity.z)
+		var lead = horizontal_velocity / camera_follow_speed
+		var target = global_position + Vector3.UP + (lead * camera_lead_multiplier)
+		pivot.position = lerp(pivot.position, target, camera_follow_speed * delta)
+		pivot.position.y = target.y
+	else:
+		pivot.position = global_position + Vector3.UP
 		
 	
 	speed = Vector2(velocity.x, velocity.z).length()
@@ -191,8 +207,6 @@ func _physics_process(delta: float) -> void:
 			time_elapsed = 0
 	else:
 		time_elapsed = 0
-	
-	
 	
 
 

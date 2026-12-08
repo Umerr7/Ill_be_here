@@ -1,11 +1,16 @@
 gameplan for tomorrow   :
  
+- better jumping
+- added pitch and yaw
+- idle animations
+- animation transitions better
+- added camera lag
  
 - work on a few of the other things claude talked about like jumping but dont spend too much time - just make a list of things to get to, we can polish and make it feel better later, finish the game for now
 - wood pick up mechanic
 - nia and bed
 - day and night cycle
-- frost meter
+- frost meter 
 - stamina meter
 - game world
 
@@ -31,3 +36,6 @@ Turning doesn't lose speed, because it's just changing an angle. The fox curves 
 A U-turn becomes an arc, a wide loop through the snow. That looks right for a heavy animal and very wrong for a robot.
 You control the turn rate directly. For a heavy feel, make it lower while sprinting: walking can turn tightly, while sprinting makes wide, committed turns. Something like interpolating between a walk turn rate and a sprint turn rate based on speed.
 The model's rotation becomes simpler. The fox just faces the heading, and you don't need atan2 on velocity any more.
+
+
+- fov kick maybe? make the camera lag better.
