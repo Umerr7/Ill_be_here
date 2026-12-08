@@ -5,6 +5,8 @@
 # Personal tools, and bloat
 addons/godot_super-wakatime/
 
+#asset packs
+assets/_library
 
 # OS junk
 .DS_Store
