@@ -72,12 +72,22 @@ var freeflying : bool = false
 var speed : float
 var time_elapsed : float
 var still_threshold : float = 0.1
+var jaw_open_small: float = 0.05
+var jaw_open_medium : float = 0.033
+var jaw_open_large : float = 0.02
+var jaw_closed: float = 0.074
+
+## DATA
+@export_group("Data")
+@export var sticks_collected : int = 0
 
 ## IMPORTANT REFERENCES
 @onready var tilt: Node3D = $CameraPivot/CameraTilt  ## for up/down tilt
 @onready var pivot: Node3D = $CameraPivot
 @onready var spring_arm: SpringArm3D = $CameraPivot/CameraTilt/SpringArm3D
 @onready var fox_model: Node3D = $FoxModel
+@onready var fox_skeleton: Skeleton3D = $"FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D"
+@onready var kindling: BoneAttachment3D = $"FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D/Kindling"
 @onready var slope_tilt_object: Node3D  = $FoxModel/SlopeTilt
 @onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var anim_tree = $AnimationTree
@@ -283,3 +293,25 @@ func check_input_mappings():
 	if can_freefly and not InputMap.has_action(input_freefly):
 		push_error("Freefly disabled. No InputAction found for input_freefly: " + input_freefly)
 		can_freefly = false
+
+
+
+
+
+func _on_area_entered(area: Area3D) -> void:
+	area.get_parent_node_3d().queue_free()
+	sticks_collected += 1;
+	print("sticks: ", sticks_collected)
+	if sticks_collected > 0:
+		fox_skeleton.set_bone_pose_position(28, Vector3(0,jaw_open_small,0.15))
+		kindling.get_child(0).visible = true
+		if sticks_collected > 1:
+			fox_skeleton.set_bone_pose_position(28, Vector3(0,jaw_open_small,0.15))
+			kindling.get_child(1).visible = true
+			if sticks_collected > 2:
+				kindling.get_child(2).visible = true
+				if sticks_collected > 3:
+					kindling.get_child(3).visible = true
+					fox_skeleton.set_bone_pose_position(28, Vector3(0,jaw_open_large,0.15))
+					if sticks_collected > 4:
+						kindling.get_child(4).visible = true

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cgie1odrdaqh8"]
+
+[ext_resource type="PackedScene" uid="uid://b6frn877go4mb" path="res://assets/Nia.glb" id="1_8g3xi"]
+
+[node name="Nia" unique_id=1875671289 instance=ExtResource("1_8g3xi")]

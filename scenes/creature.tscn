@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://yh18vnt5bbt6" path="res://scripts/creature_controller.gd" id="1_ucva2"]
 [ext_resource type="PackedScene" uid="uid://dcyjt5k0eu5c3" path="res://assets/fox_-_animated_low_poly.glb" id="2_wr06p"]
+[ext_resource type="PackedScene" uid="uid://bvdcfacbj86kd" path="res://assets/lowpoly_stick/scene.gltf" id="3_7obff"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ksdoy"]
 height = 1.3886719
@@ -89,6 +90,9 @@ graph_offset = Vector2(-94.919586, -16.594227)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5hfox"]
 vertex_color_use_as_albedo = true
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_bvms0"]
+size = Vector3(1, 0.6179199, 0.8985596)
+
 [node name="Creature" type="CharacterBody3D" unique_id=1289315831]
 collision_layer = 2
 script = ExtResource("1_ucva2")
@@ -131,48 +135,74 @@ transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0
 
 [node name="SlopeTilt" parent="FoxModel" unique_id=2041927906 instance=ExtResource("2_wr06p")]
 
-[node name="Skeleton3D" parent="FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6" parent_id_path=PackedInt32Array(2041927906, 1106269892) index="0" unique_id=1106326537]
-bones/3/position = Vector3(2.8135283e-09, 0.5661527, -0.39460683)
-bones/4/rotation = Quaternion(0.65216184, 0.02154984, -0.017004449, 0.7575827)
-bones/5/rotation = Quaternion(0.32582906, -0.0039180103, 0.059376527, 0.9435543)
-bones/6/rotation = Quaternion(-0.43233132, 0.019530246, 0.009872787, 0.9014493)
+[node name="Skeleton3D" parent="FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6" parent_id_path=PackedInt32Array(2041927906, 1499527862) index="0" unique_id=1038181705]
+bones/3/position = Vector3(2.8135108e-09, 0.56598175, -0.39460707)
+bones/4/rotation = Quaternion(0.65511036, 0.020651942, -0.0161609, 0.755078)
+bones/5/rotation = Quaternion(0.30186772, -0.004722599, 0.054238692, 0.95179397)
+bones/6/rotation = Quaternion(-0.42185792, 0.019646967, 0.009637998, 0.90639794)
 bones/7/rotation = Quaternion(-0.32035372, 0.0220879, -0.034303367, 0.946419)
-bones/8/rotation = Quaternion(0.79413134, -0.017589005, 0.014546737, 0.6073175)
-bones/9/rotation = Quaternion(0.18148534, -0.0050298297, -0.03398037, 0.9827935)
-bones/10/rotation = Quaternion(-0.42237917, -0.019629713, -0.009644399, 0.90615535)
-bones/11/rotation = Quaternion(-0.32301357, -0.00043367298, 0.025550038, 0.9460494)
-bones/12/position = Vector3(0.017678903, 0.1147364, 6.266548e-08)
-bones/12/rotation = Quaternion(0.99966115, 0.026033014, 2.5845172e-06, 3.0772202e-07)
-bones/13/rotation = Quaternion(-0.24459276, -0.010024661, -0.22404324, 0.94333375)
-bones/14/rotation = Quaternion(-0.056056526, -0.0028621606, -0.05610022, 0.9968462)
-bones/15/rotation = Quaternion(-0.012623498, -0.0040476895, 0.093916856, 0.9954918)
-bones/16/rotation = Quaternion(-0.0866254, 0.0058620363, 0.31272468, 0.94586736)
+bones/8/rotation = Quaternion(0.8012603, -0.014117926, 0.012284936, 0.5980232)
+bones/9/rotation = Quaternion(0.13529119, -0.0042734235, -0.023372134, 0.9905211)
+bones/10/rotation = Quaternion(-0.39510033, -0.019918285, -0.009031726, 0.9183776)
+bones/11/rotation = Quaternion(-0.32301587, -0.00057652517, 0.025622586, 0.9460465)
+bones/12/position = Vector3(0.015439649, 0.11604536, 3.0709678e-06)
+bones/12/rotation = Quaternion(0.9999182, 0.012787955, -1.978472e-05, -9.972185e-07)
+bones/13/rotation = Quaternion(-0.2599034, -0.009207031, -0.20363028, 0.9438751)
+bones/14/rotation = Quaternion(-0.07079942, -0.0019389188, 0.004358356, 0.99747914)
+bones/15/rotation = Quaternion(0.0017376414, -0.011443009, 0.2655063, 0.9640396)
+bones/16/rotation = Quaternion(-0.058301028, 0.0064514433, 0.34416604, 0.9370748)
 bones/17/rotation = Quaternion(0.059465542, 0.0005061545, -0.008492369, 0.99819416)
-bones/17/scale = Vector3(0.9999998, 0.9997691, 1)
+bones/17/scale = Vector3(0.9999998, 0.99301434, 1)
 bones/18/rotation = Quaternion(-0.03450451, 1.5785776e-05, 0.00045723852, 0.99940443)
-bones/20/position = Vector3(0.024229102, 0.7050408, -0.05206095)
-bones/20/rotation = Quaternion(-0.47145355, 2.1025937e-07, 1.1240335e-07, 0.88189095)
+bones/20/position = Vector3(0.02420695, 0.70494854, -0.050089005)
+bones/20/rotation = Quaternion(-0.4652104, 2.1104837e-07, 1.1091487e-07, 0.88520026)
 bones/21/rotation = Quaternion(-0.049610864, 0.0018488842, 0.0016585466, 0.9987655)
-bones/22/rotation = Quaternion(-0.36606106, -0.54738814, -0.09657842, 0.74634993)
-bones/23/rotation = Quaternion(-0.009604848, -0.014478507, -0.016057633, 0.99972016)
-bones/24/rotation = Quaternion(-0.34353468, 0.54645926, 0.09292821, 0.7581099)
-bones/25/rotation = Quaternion(-0.0038016199, 0.012798142, 0.017142778, 0.9997639)
-bones/26/scale = Vector3(0.7000001, 0.7000001, 1.0000002)
-bones/27/scale = Vector3(0.70000005, 0.6999999, 0.9999999)
+bones/22/rotation = Quaternion(-0.35010874, -0.5490743, -0.09573276, 0.75284576)
+bones/23/rotation = Quaternion(-0.0022907818, 0.060475223, -0.06570628, 0.9960021)
+bones/24/rotation = Quaternion(-0.3427572, 0.54983246, 0.08579491, 0.75686264)
+bones/25/rotation = Quaternion(0.032014266, -0.0070355544, 0.036066797, 0.9988117)
+bones/26/scale = Vector3(0.70022255, 0.6999864, 1.0000002)
+bones/27/scale = Vector3(0.70007837, 0.69961274, 0.99999994)
+bones/28/position = Vector3(0, 0.073, 0.15)
 bones/28/rotation = Quaternion(0.5676317, 2.6513191e-11, 1.4140385e-10, 0.82328266)
-bones/31/rotation = Quaternion(-0.15966561, 0.0019062016, -0.02921964, 0.9867369)
+bones/31/rotation = Quaternion(-0.15767984, 0.0019064302, -0.02922008, 0.98705614)
 bones/32/rotation = Quaternion(0.7955118, 0.20386873, 0.017740699, 0.57033664)
-bones/33/rotation = Quaternion(0.16003636, -0.07985955, 0.31342387, 0.932618)
-bones/34/rotation = Quaternion(-0.36307445, 0.07963908, -0.061473407, 0.926313)
-bones/35/rotation = Quaternion(-0.30845737, 0.21867296, -0.1302845, 0.91654915)
+bones/33/rotation = Quaternion(0.15579127, -0.080454424, 0.31229544, 0.9336636)
+bones/34/rotation = Quaternion(-0.3539596, 0.07994818, -0.05993011, 0.9299083)
+bones/35/rotation = Quaternion(-0.3084513, 0.21826553, -0.13028339, 0.9166484)
 bones/36/rotation = Quaternion(0.7971856, -0.20392035, -0.017141571, 0.56799453)
-bones/37/rotation = Quaternion(0.020084495, 0.21657339, -0.30288017, 0.92787725)
+bones/37/rotation = Quaternion(0.013479473, 0.218555, -0.30156454, 0.9279607)
 bones/37/scale = Vector3(0.9999998, 0.99999946, 0.9999994)
-bones/38/rotation = Quaternion(-0.31833002, -0.08107248, 0.05389712, 0.9429679)
+bones/38/rotation = Quaternion(-0.30631828, -0.08142104, 0.051863354, 0.94702166)
 bones/38/scale = Vector3(0.9999997, 1.0000007, 1.0000005)
-bones/39/rotation = Quaternion(-0.21912105, -0.22083032, 0.120271884, 0.9427379)
+bones/39/rotation = Quaternion(-0.21957648, -0.22103083, 0.120552145, 0.94254905)
 
-[node name="Object_9" parent="FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D" index="0" unique_id=1626368971]
+[node name="Kindling" type="BoneAttachment3D" parent="FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D" index="0" unique_id=1216205753]
+transform = Transform3D(0.99998766, 0.0020547244, 0.004522673, 0.004785791, -0.15447238, -0.9879853, -0.0013314097, 0.9879949, -0.15448016, 0.024481036, 0.6283319, 0.50141394)
+bone_name = "jaw_027"
+bone_idx = 28
+
+[node name="Sketchfab_Scene" parent="FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D/Kindling" unique_id=1659877283 instance=ExtResource("3_7obff")]
+transform = Transform3D(-6.622051e-05, 0.04999939, 0.00014363375, 0.049388204, 0.00010274266, -0.004678293, -0.0077975565, 0.00022613375, -0.029632634, -0.29212686, 0.10506961, -0.00809437)
+visible = false
+
+[node name="Sketchfab_Scene2" parent="FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D/Kindling" unique_id=1064558465 instance=ExtResource("3_7obff")]
+transform = Transform3D(6.376387e-05, -0.0499994, 0.000240051, -0.0493059, -0.000102736834, -0.008301771, 0.00830215, -0.00022613148, -0.049305465, 0.34897405, 0.1538834, -0.018201768)
+visible = false
+
+[node name="Sketchfab_Scene3" parent="FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D/Kindling" unique_id=1758576462 instance=ExtResource("3_7obff")]
+transform = Transform3D(0.010470424, -0.048891004, 0.00020415561, -0.04838254, -0.010391396, -0.0071521136, 0.0070358966, 0.0013001598, -0.049485456, 0.23783423, 0.1924012, -0.028027952)
+visible = false
+
+[node name="Sketchfab_Scene4" parent="FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D/Kindling" unique_id=1204100489 instance=ExtResource("3_7obff")]
+transform = Transform3D(-0.012531674, -0.043219794, -8.9259964e-05, 0.04244385, -0.0122891, -0.008514612, 0.008153399, -0.002455351, 0.04418703, 0.31038234, 0.2105335, -0.011110127)
+visible = false
+
+[node name="Sketchfab_Scene5" parent="FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D/Kindling" unique_id=288582989 instance=ExtResource("3_7obff")]
+transform = Transform3D(0.008074501, -0.03917609, 0.00018940738, -0.038648024, -0.007997135, -0.006509699, 0.0064134826, 0.0011310589, -0.039466277, 0.25453493, 0.18620208, -0.029801548)
+visible = false
+
+[node name="Object_9" parent="FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D" index="1" unique_id=203317076]
 surface_material_override/0 = SubResource("StandardMaterial3D_5hfox")
 
 [node name="RayCastFront" type="RayCast3D" parent="FoxModel" unique_id=34850833]
@@ -190,5 +220,14 @@ target_position = Vector3(0, -0.75, 0)
 [node name="RayCastLeft" type="RayCast3D" parent="FoxModel" unique_id=145786987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.5, 0)
 target_position = Vector3(0, -0.75, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=306573900]
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=225743326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34281754, -0.050720215)
+shape = SubResource("BoxShape3D_bvms0")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_entered"]
 
 [editable path="FoxModel/SlopeTilt"]

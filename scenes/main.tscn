@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://bx2dfpbrd3i6s"]
 
 [ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="1_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bpy4dcjbssj51" path="res://scenes/kindling.tscn" id="2_choun"]
 [ext_resource type="Script" uid="uid://b15drdvx3xqyh" path="res://addons/csg_blockout/scripts/csg_stairs_3d.gd" id="2_o6xl0"]
 [ext_resource type="Script" uid="uid://bjm6f0gc4f53x" path="res://addons/csg_blockout/scripts/shapes/csg_arch_3d.gd" id="2_tefeu"]
 [ext_resource type="Script" uid="uid://kvbujn0cb1mf" path="res://addons/csg_blockout/scripts/shapes/csg_curved_wall_3d.gd" id="3_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://scenes/creature.tscn" id="4_tipki"]
 [ext_resource type="Script" uid="uid://crjgek15e7jkl" path="res://addons/csg_blockout/scripts/shapes/csg_wedge_3d.gd" id="7_tipki"]
-[ext_resource type="PackedScene" path="res://assets/props/sticks/stick.tscn" id="20_stick"]
+[ext_resource type="PackedScene" uid="uid://cgie1odrdaqh8" path="res://scenes/nia.tscn" id="10_choun"]
 [ext_resource type="PackedScene" path="res://assets/props/sticks/log.tscn" id="21_log"]
 [ext_resource type="PackedScene" path="res://assets/props/sticks/log_snow.tscn" id="22_logsnow"]
 
@@ -46,6 +47,24 @@ input_right = "right"
 input_forward = "forward"
 input_back = "backward"
 input_jump = "jump"
+
+[node name="Kindling" parent="." unique_id=1112818474 instance=ExtResource("2_choun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.8891487, 0.5281061, 0)
+
+[node name="Kindling3" parent="." unique_id=34476747 instance=ExtResource("2_choun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.8891487, 0.5281061, -3.7309842)
+
+[node name="Kindling4" parent="." unique_id=340077619 instance=ExtResource("2_choun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.8891487, 0.5281061, -4.923312)
+
+[node name="Kindling5" parent="." unique_id=1641873371 instance=ExtResource("2_choun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.8891487, 0.5281061, -6.3651123)
+
+[node name="Kindling6" parent="." unique_id=1462337898 instance=ExtResource("2_choun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.8891487, 0.5281061, -8.176613)
+
+[node name="Kindling2" parent="." unique_id=1804829517 instance=ExtResource("2_choun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.8891487, 0.5281061, -1.9695573)
 
 [node name="Csg boxes" type="Node3D" parent="." unique_id=891960709]
 
@@ -153,16 +172,11 @@ spin_sides = 12
 material = ExtResource("1_tbgi4")
 script = ExtResource("3_o6xl0")
 
-[node name="Kindling" type="Node3D" parent="." unique_id=936503571]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, 2.5)
+[node name="LogSnow" parent="." unique_id=1700617670 instance=ExtResource("22_logsnow")]
+transform = Transform3D(0, 0, 0.2, 0, 0.2, 0, -0.2, 0, 0, -2.5, 0.5, 4.5)
 
-[node name="Sticks" parent="Kindling" unique_id=30392301 instance=ExtResource("20_stick")]
+[node name="Log" parent="." unique_id=621457765 instance=ExtResource("21_log")]
+transform = Transform3D(-0.31813544, 0, 0.94804525, 0, 1, 0, -0.94804525, 0, -0.31813544, -4, 0.4744122, 3.5)
 
-[node name="Sticks2" parent="Kindling" unique_id=1820477304 instance=ExtResource("20_stick")]
-transform = Transform3D(0.41564322, 0, -0.9095036, 0, 1, 0, 0.9095036, 0, 0.41564322, 1.2, 0, 0.5999999)
-
-[node name="Log" parent="Kindling" unique_id=621457765 instance=ExtResource("21_log")]
-transform = Transform3D(-0.31813544, 0, 0.94804525, 0, 1, 0, -0.94804525, 0, -0.31813544, -1, -0.025587797, 1)
-
-[node name="LogSnow" parent="Kindling" unique_id=1700617670 instance=ExtResource("22_logsnow")]
-transform = Transform3D(0, 0, 0.2, 0, 0.2, 0, -0.2, 0, 0, 0.5, 0, 2)
+[node name="Nia" parent="." unique_id=1875671289 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.274092, 0.49999976, -4.0202427)
