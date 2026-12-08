@@ -1,12 +1,13 @@
 gameplan for tomorrow   :
  
 - better jumping
-- added pitch and yaw
+- added pitch and roll
 - idle animations
 - animation transitions better
 - added camera lag
  
-- work on a few of the other things claude talked about like jumping but dont spend too much time - just make a list of things to get to, we can polish and make it feel better later, finish the game for now
+
+
 - wood pick up mechanic
 - nia and bed
 - day and night cycle

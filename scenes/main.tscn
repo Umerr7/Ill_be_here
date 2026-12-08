@@ -68,7 +68,6 @@ script = ExtResource("3_o6xl0")
 
 [node name="Player" parent="." unique_id=1728776393 instance=ExtResource("4_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.50068533, 0)
-camera_lag = true
 friction = 20.0
 input_left = "left"
 input_right = "right"

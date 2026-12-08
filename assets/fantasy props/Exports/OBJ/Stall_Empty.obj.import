@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bq1cheupdofsg"
+path="res://.godot/imported/Stall_Empty.obj-1880e6d1292e45522e8e6a37e4703197.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Stall_Empty.obj-1880e6d1292e45522e8e6a37e4703197.mesh"]
+
+source_file="res://assets/fantasy props/Exports/OBJ/Stall_Empty.obj"
+dest_files=["res://.godot/imported/Stall_Empty.obj-1880e6d1292e45522e8e6a37e4703197.mesh", "res://.godot/imported/Stall_Empty.obj-1880e6d1292e45522e8e6a37e4703197.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

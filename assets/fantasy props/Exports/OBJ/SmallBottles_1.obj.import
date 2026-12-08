@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c1vd1884poa0m"
+path="res://.godot/imported/SmallBottles_1.obj-5cd618ea42a13355f2bfd3542bdcca3a.mesh"
+
+[deps]
+
+files=["res://.godot/imported/SmallBottles_1.obj-5cd618ea42a13355f2bfd3542bdcca3a.mesh"]
+
+source_file="res://assets/fantasy props/Exports/OBJ/SmallBottles_1.obj"
+dest_files=["res://.godot/imported/SmallBottles_1.obj-5cd618ea42a13355f2bfd3542bdcca3a.mesh", "res://.godot/imported/SmallBottles_1.obj-5cd618ea42a13355f2bfd3542bdcca3a.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
