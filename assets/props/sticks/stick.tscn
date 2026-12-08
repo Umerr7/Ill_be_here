@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bau1e8e13ylrw" path="res://assets/props/sticks/stick_arms.glb" id="1_glb"]
+[ext_resource type="Material" path="res://assets/props/sticks/M_stick.tres" id="2_mat"]
+
+[node name="Sticks" instance=ExtResource("1_glb")]
+
+[node name="arms" parent="." index="0"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.74, 0.022, 0)
+material_override = ExtResource("2_mat")

@@ -1,0 +1,2 @@
+Sticks: "stick_arms.glb" from Low Poly Christmas Asset Pack by Kyle Fuji (CC0).
+Logs: "WoodLog*.fbx" from Ultimate Nature Pack by Quaternius (CC0).
