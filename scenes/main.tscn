@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://scenes/creature.tscn" id="4_tipki"]
 [ext_resource type="Script" uid="uid://crjgek15e7jkl" path="res://addons/csg_blockout/scripts/shapes/csg_wedge_3d.gd" id="7_tipki"]
 [ext_resource type="PackedScene" uid="uid://cgie1odrdaqh8" path="res://scenes/nia.tscn" id="10_choun"]
+[ext_resource type="PackedScene" uid="uid://dwt3eg7bbifc8" path="res://assets/fantasy asset pack/glTF/Bed_Twin1.gltf" id="11_ya4ey"]
 [ext_resource type="PackedScene" path="res://assets/props/sticks/log.tscn" id="21_log"]
 [ext_resource type="PackedScene" path="res://assets/props/sticks/log_snow.tscn" id="22_logsnow"]
 
@@ -42,11 +43,6 @@ material = SubResource("StandardMaterial3D_g2uji")
 [node name="Player" parent="." unique_id=1728776393 instance=ExtResource("4_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.50068533, 0)
 friction = 20.0
-input_left = "left"
-input_right = "right"
-input_forward = "forward"
-input_back = "backward"
-input_jump = "jump"
 
 [node name="Kindling" parent="." unique_id=1112818474 instance=ExtResource("2_choun")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.8891487, 0.5281061, 0)
@@ -180,3 +176,6 @@ transform = Transform3D(-0.31813544, 0, 0.94804525, 0, 1, 0, -0.94804525, 0, -0.
 
 [node name="Nia" parent="." unique_id=1875671289 instance=ExtResource("10_choun")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.274092, 0.49999976, -4.0202427)
+
+[node name="Bed_Twin12" parent="." unique_id=969191460 instance=ExtResource("11_ya4ey")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.282323, 0.5, -2.2515476)

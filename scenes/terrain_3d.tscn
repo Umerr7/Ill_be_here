@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://dy2sa4a2gh6ye"]
+
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://scenes/creature.tscn" id="1_oj2k0"]
+[ext_resource type="Material" uid="uid://cgk4glwmc4vk2" path="res://addons/terrain_3d/extras/shaders/M_ocean.tres" id="1_y3yiv"]
+[ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="3_n1ei8"]
+[ext_resource type="Script" uid="uid://bjm6f0gc4f53x" path="res://addons/csg_blockout/scripts/shapes/csg_arch_3d.gd" id="4_vaanw"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_y3yiv"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null
+}
+show_checkered = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ljmwd"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+metadata/terrain3d_generated_material = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_n1ei8"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_ljmwd")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_vaanw"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_n1ei8")])
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y3yiv"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ljmwd"]
+sky_material = SubResource("ProceduralSkyMaterial_y3yiv")
+
+[sub_resource type="Environment" id="Environment_n1ei8"]
+background_mode = 2
+sky = SubResource("Sky_ljmwd")
+glow_enabled = true
+
+[node name="Terrain3D" type="Terrain3D" unique_id=1528513452]
+data_directory = "res://terrain_data"
+material = SubResource("Terrain3DMaterial_y3yiv")
+assets = SubResource("Terrain3DAssets_vaanw")
+displacement_sharpness = 0.5
+ocean_enabled = true
+ocean_mesh_lods = 1
+ocean_material = ExtResource("1_y3yiv")
+show_checkered = true
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2065742350]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=243504592]
+environment = SubResource("Environment_n1ei8")
+
+[node name="Creature" parent="." unique_id=1289315831 instance=ExtResource("1_oj2k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.99043, 10.262057, -14.113529)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=21887355]
+transform = Transform3D(0.97029126, 0, -0.24193993, 0, 1, 0, 0.24193993, 0, 0.97029126, 0.15576553, 0, -5.150153)
+
+[node name="Arch" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=1975184452]
+transform = Transform3D(0.69897985, 0, 0.71514136, 0, 1, 0, -0.71514136, 0, 0.69897985, 7.083658, 20.039911, 16.21373)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch2" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=310501410]
+transform = Transform3D(0.69897985, 0, 0.71514136, 0, 1, 0, -0.71514136, 0, 0.69897985, 9.138088, 20.039913, 14.128296)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch3" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=277289577]
+transform = Transform3D(0.69897985, 0, 0.71514136, 0, 1, 0, -0.71514136, 0, 0.69897985, 3.1389523, 20.039911, 20.236834)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch4" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=993101951]
+transform = Transform3D(0.69897985, 0, 0.71514136, 0, 1, 0, -0.71514136, 0, 0.69897985, 5.1933823, 20.039913, 18.1514)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch11" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=925355412]
+transform = Transform3D(0.69897985, 0, 0.71514136, 0, 1, 0, -0.71514136, 0, 0.69897985, -5.124487, 20.039911, 4.3237467)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch12" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=1102125798]
+transform = Transform3D(0.69897985, 0, 0.71514136, 0, 1, 0, -0.71514136, 0, 0.69897985, -3.070057, 20.039913, 2.2383127)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch13" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=850562544]
+transform = Transform3D(0.69897985, 0, 0.71514136, 0, 1, 0, -0.71514136, 0, 0.69897985, -9.069193, 20.039911, 8.34685)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch14" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=1024979862]
+transform = Transform3D(0.69897985, 0, 0.71514136, 0, 1, 0, -0.71514136, 0, 0.69897985, -7.014763, 20.039913, 6.2614164)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch5" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=270348479]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, -1.1494098, 20.039911, 16.124823)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch6" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=1545114033]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, 0.9360242, 20.039913, 18.179255)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch7" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=1318768900]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, -5.1812034, 20.039911, 12.106601)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch8" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=831768150]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, -3.0957694, 20.039913, 14.161033)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch9" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=183154619]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, -9.332484, 20.039911, 7.9911013)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch10" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=1416603095]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, -7.2470503, 20.039913, 10.045533)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch15" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=851568226]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, 6.612073, 20.039911, 8.159255)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch16" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=230765764]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, 8.697507, 20.039913, 10.213687)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch17" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=1617946889]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, 2.5802794, 20.039911, 4.141033)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch18" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=558330025]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, 4.6657133, 20.039913, 6.195465)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch19" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=1718408598]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, -1.5710015, 20.039911, 0.025533676)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
+
+[node name="Arch20" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=59328266]
+transform = Transform3D(0.7151413, 0, -0.6989799, 0, 1, 0, 0.6989799, 0, 0.7151413, 0.51443243, 20.039913, 2.0799656)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 3, 3, 3, 0, 2.3, 0, 2.2727406, 0.0025881904, 2.1928203, 0.005, 2.0656855, 0.0070710676, 1.9, 0.008660254, 1.7070552, 0.009659259, 1.5, 0.01, 1.2929448, 0.009659259, 1.1, 0.008660254, 0.93431455, 0.0070710676, 0.8071797, 0.005, 0.72725934, 0.0025881904, 0.7, 1.2246468e-18)
+depth = 0.5
+material = ExtResource("3_n1ei8")
+script = ExtResource("4_vaanw")
+opening_height = 0.01
