@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://bi1dvfgdrunv7"]
+
+[ext_resource type="Script" uid="uid://5uick5f5fg0s" path="res://snow/snow_manager.gd" id="1_t0nlj"]
+[ext_resource type="Shader" uid="uid://bwav8xrtuw8u8" path="res://snow/snow_shader.gdshader" id="2_dfmkd"]
+[ext_resource type="Script" uid="uid://bhg8hio0qjyvm" path="res://snow/ground.gd" id="3_ryy3j"]
+[ext_resource type="Script" uid="uid://d1rpdipcxcpdc" path="res://snow/depth_viewport.gd" id="5_jwqih"]
+[ext_resource type="Script" uid="uid://cdgvhhd6xwlsv" path="res://snow/depth_camera.gd" id="6_yl3n3"]
+[ext_resource type="Shader" uid="uid://6f1ehcxnj6l" path="res://snow/depth_shader.gdshader" id="7_bjrv6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7lx44"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_0cd57"]
+sky_material = SubResource("ProceduralSkyMaterial_7lx44")
+
+[sub_resource type="Environment" id="Environment_8mlxs"]
+background_mode = 2
+sky = SubResource("Sky_0cd57")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hqrsx"]
+size = Vector3(10, 1, 30)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_addrx"]
+viewport_path = NodePath("depth_viewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y7u8v"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_dfmkd")
+shader_parameter/snow_max_height = 0.5
+shader_parameter/dynamic_snow_mask = SubResource("ViewportTexture_addrx")
+shader_parameter/up_snow_color = Color(0.270588, 0.403922, 0.470588, 1)
+shader_parameter/bottom_snow_color = Color(0.168627, 0.266667, 0.333333, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/uv_scale = 10.0
+shader_parameter/vertices = Vector2(0, 0)
+shader_parameter/mesh_size = Vector2(0, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lopgj"]
+size = Vector2(30, 30)
+subdivide_width = 128
+subdivide_depth = 128
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_w3n70"]
+data = PackedVector3Array(15, 0, 15, -15, 0, 15, 15, 0, -15, -15, 0, 15, -15, 0, -15, 15, 0, -15)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6nade"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_uttsb"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_21inj"]
+viewport_path = NodePath("depth_viewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nofal"]
+render_priority = 0
+shader = ExtResource("7_bjrv6")
+shader_parameter/depth_start_percentage = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8uki2"]
+
+[node name="gameplay_scene" type="Node3D" unique_id=372338181 node_paths=PackedStringArray("DEPTH_CAMERA", "DEPTH_MESH", "DEPTH_VIEWPORT")]
+script = ExtResource("1_t0nlj")
+DEPTH_CAMERA = NodePath("depth_viewport/depth_camera")
+DEPTH_MESH = NodePath("depth_viewport/depth_camera/depth_mesh")
+DEPTH_VIEWPORT = NodePath("depth_viewport")
+
+[node name="env" type="Node3D" parent="." unique_id=813261903]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="env" unique_id=755625572]
+environment = SubResource("Environment_8mlxs")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="env" unique_id=215027335]
+transform = Transform3D(-0.866023, -0.500003, -1.81001e-06, 0, -3.61999e-06, 1, -0.500003, 0.866023, 3.135e-06, 0, 0, 0)
+shadow_enabled = true
+
+[node name="wall" type="StaticBody3D" parent="." unique_id=1299318775]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall" unique_id=1501860848]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -15, 5, 0)
+shape = SubResource("BoxShape3D_hqrsx")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="wall" unique_id=1526719936]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 15, 5, 0)
+shape = SubResource("BoxShape3D_hqrsx")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="wall" unique_id=1710002142]
+transform = Transform3D(1.91069e-15, -4.37114e-08, 1, -1, -4.37114e-08, 0, 4.37114e-08, -1, -4.37114e-08, 0, 5, 15)
+shape = SubResource("BoxShape3D_hqrsx")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="wall" unique_id=376825908]
+transform = Transform3D(1.91069e-15, -4.37114e-08, 1, -1, -4.37114e-08, 0, 4.37114e-08, -1, -4.37114e-08, 0, 5, -15)
+shape = SubResource("BoxShape3D_hqrsx")
+
+[node name="floor" type="MeshInstance3D" parent="." unique_id=884685262]
+material_override = SubResource("ShaderMaterial_y7u8v")
+mesh = SubResource("PlaneMesh_lopgj")
+script = ExtResource("3_ryy3j")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="floor" unique_id=724948947]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor/StaticBody3D" unique_id=641353202]
+shape = SubResource("ConcavePolygonShape3D_w3n70")
+
+[node name="player" type="CharacterBody3D" parent="." unique_id=1455037201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=1078528825]
+shape = SubResource("CapsuleShape3D_6nade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="player/CollisionShape3D" unique_id=140493268]
+mesh = SubResource("CapsuleMesh_uttsb")
+
+[node name="Camera3D" type="Camera3D" parent="player" unique_id=691618610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+current = true
+
+[node name="depth_sprite" type="Sprite3D" parent="." unique_id=549220022]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 10, -15)
+texture = SubResource("ViewportTexture_21inj")
+
+[node name="depth_viewport" type="SubViewport" parent="." unique_id=753828448]
+render_target_update_mode = 4
+script = ExtResource("5_jwqih")
+
+[node name="depth_camera" type="Camera3D" parent="depth_viewport" unique_id=1911607054]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -2, 0)
+projection = 1
+size = 30.0
+script = ExtResource("6_yl3n3")
+
+[node name="depth_mesh" type="MeshInstance3D" parent="depth_viewport/depth_camera" unique_id=1750847028]
+transform = Transform3D(1, 0, 0, 0, 1.03316e-07, -1, 0, 1, 1.03316e-07, 0, -4.37114e-08, -1)
+material_override = SubResource("ShaderMaterial_nofal")
+mesh = SubResource("PlaneMesh_8uki2")

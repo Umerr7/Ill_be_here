@@ -1,16 +1,12 @@
 gameplan for tomorrow   :
  
-- better jumping
-- added pitch and roll when character is on a slope
-- idle animations
-- animation transitions better
-- added camera lag
-- found some assets 
-- changed the renderer
-- worked on my workflow
+
 - wood pick up mechanic
+- made a workable terrain using terrain3D
 
 
+- depthmap shader
+- terrain3d autoshader
 - nia and bed
 - dialogue box
 - day and night cycle
