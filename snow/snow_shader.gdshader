@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 uniform float snow_max_height;
+uniform float press_strength = 2.0;
 uniform sampler2D dynamic_snow_mask: source_color, filter_linear;
 
 uniform vec4 up_snow_color: source_color;
@@ -22,7 +23,8 @@ varying vec3 displaced_position;
 varying vec3 object_normal;
 
 vec3 displace(vec2 _UV) {
-	return vec3(0.0, (1.0 - textureLod(dynamic_snow_mask, vec2(_UV.x, _UV.y), 0.0).r) * snow_max_height, 0.0);
+	float pressed = clamp(textureLod(dynamic_snow_mask, _UV, 0.0).r * press_strength, 0.0, 1.0);
+	return vec3(0.0, (1.0 - pressed) * snow_max_height, 0.0);
 }
 
 void fragment() {

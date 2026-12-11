@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled;
 uniform float depth_start_percentage: hint_range(0.0, 1.0, 0.1);
-
+uniform float fill_amount = 0.0;
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
 uniform sampler2D previous_frame_texture : source_color, hint_default_black, filter_linear;
 
@@ -46,11 +46,14 @@ void fragment() {
 	float closest_depth = 1.0 - depth_start_percentage;
 	float furthest_depth = 0.0;
 	depth = normalize_float(depth, furthest_depth, closest_depth);
-
-	if (depth >= previous_frame_color.r) {
+	
+	
+	float faded = max(previous_frame_color.r - fill_amount, 0.0);
+	
+	if (depth >= faded) {
 		ALBEDO.r = depth;
 	} else {
-		ALBEDO.r = previous_frame_color.r;
+		ALBEDO.r = faded;
 	}
 	ALBEDO.gb = vec2(0.0, 0.0);
 }
