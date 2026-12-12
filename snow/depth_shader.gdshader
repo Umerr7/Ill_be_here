@@ -2,8 +2,10 @@ shader_type spatial;
 render_mode unshaded, fog_disabled;
 uniform float depth_start_percentage: hint_range(0.0, 1.0, 0.1);
 uniform float fill_amount = 0.0;
+uniform vec2 snap_offset;
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
 uniform sampler2D previous_frame_texture : source_color, hint_default_black, filter_linear;
+
 
 vec4 texture_gaussian_blur(sampler2D p_sampler, vec2 p_uv) {
 	const int NUM_SAMPLES = 8;
@@ -41,14 +43,16 @@ void fragment() {
 	float depth = texture_gaussian_blur(depth_texture, vec2(SCREEN_UV.x, 1. - SCREEN_UV.y)).x;
 //	float depth = textureLod(depth_texture, vec2(SCREEN_UV.x, SCREEN_UV.y), 5.0).r;
 
-	vec4 previous_frame_color = textureLod(previous_frame_texture, vec2(UV.x, UV.y), 0.0);
-
+	vec2 prev_uv = UV + snap_offset;
+	float prev = textureLod(previous_frame_texture, prev_uv, 0.0).r;
+	if (prev_uv.x < 0.0 || prev_uv.x > 1.0 || prev_uv.y < 0.0 || prev_uv.y > 1.0) { prev = 0.0; }
+	
 	float closest_depth = 1.0 - depth_start_percentage;
 	float furthest_depth = 0.0;
 	depth = normalize_float(depth, furthest_depth, closest_depth);
 	
 	
-	float faded = max(previous_frame_color.r - fill_amount, 0.0);
+	float faded = max(prev - fill_amount, 0.0);
 	
 	if (depth >= faded) {
 		ALBEDO.r = depth;

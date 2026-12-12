@@ -1,30 +1,32 @@
 gameplan for tomorrow   :
  
 
-- wood pick up mechanic
-- made a workable terrain using terrain3D
-- depthmap shader
 
+- used AI heavily to help me write functionality to make the terrain follow while the depthmap has an offset (way harder than it sounds)
+-  
 
-- make the each step feel good
-- make the old footsteps dissapear with time
 
 
 - terrain3d autoshader
+- slopy terrain depth map
+- dynamic max height of snow in terrain and relationship between height of snow and the player speed/acceleration
+- place assets in the world 
 - nia and bed
 - dialogue box
 - day and night cycle
 - frost meter 
 - stamina meter
-- game world
 
-
+- snow particles
+- ambiance
+- particle effects
+- sound effects
+- lighting 
+- etc. etc.
  
 
-- add sticks and then a stick pick up mechanic
-- 1 hour or less to create a CFG world and learn how to use the terrain3d tool
-- probably start finding assets for the game world, and start putting em in
-- find a nia model and put her in the game
+
+
 - make dialogue and interactions work
 - limited sprint? sprint bar.
 - make the collider on the fox character better
