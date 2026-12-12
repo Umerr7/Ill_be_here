@@ -21,8 +21,8 @@ viewport_path = NodePath("DepthViewport")
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_lbxor")
-shader_parameter/snow_max_height = 0.1
-shader_parameter/press_strength = 1.0
+shader_parameter/snow_max_height = 0.3
+shader_parameter/press_strength = 2.0
 shader_parameter/dynamic_snow_mask = SubResource("ViewportTexture_kvj0u")
 shader_parameter/up_snow_color = Color(0.96, 1, 1, 0)
 shader_parameter/bottom_snow_color = Color(0.8204551, 1.6478083, 1.9749014, 1)
@@ -39,9 +39,9 @@ shader_parameter/mesh_size = Vector2(0, 0)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ksdoy"]
 resource_local_to_scene = true
-size = Vector2(15, 15)
-subdivide_width = 128
-subdivide_depth = 128
+size = Vector2(25, 25)
+subdivide_width = 255
+subdivide_depth = 255
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3lmpr"]
 size = Vector3(30, 0, 30)
@@ -64,6 +64,7 @@ shader = ExtResource("5_3lmpr")
 shader_parameter/depth_start_percentage = 0.0
 shader_parameter/fill_amount = 0.0
 shader_parameter/snap_offset = Vector2(0, 0)
+shader_parameter/NUM_SAMPLES = 8
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_lbgts"]
 
@@ -123,41 +124,42 @@ texture = SubResource("ViewportTexture_ksdoy")
 [node name="Creature" parent="." unique_id=1289315831 instance=ExtResource("3_nqesq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011913419, 0, -0.062640965)
 idle_countdown = 4
+falling_gravity_multiplier = 0.8
 
 [node name="Skeleton3D" parent="Creature/FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6" parent_id_path=PackedInt32Array(1289315831, 2041927906, 1499527862) index="0" unique_id=1038181705]
-bones/3/position = Vector3(2.8135183e-09, 0.5671308, -0.39460695)
-bones/4/rotation = Quaternion(0.654169, 0.020938868, -0.016430665, 0.75588)
-bones/5/rotation = Quaternion(0.32826194, -0.0037898754, 0.059895374, 0.9426783)
-bones/6/rotation = Quaternion(-0.43160725, 0.019538451, 0.0098565025, 0.9017962)
-bones/8/rotation = Quaternion(0.79834497, -0.015530697, 0.013206843, 0.6018552)
-bones/9/rotation = Quaternion(0.20017384, -0.005546684, -0.03827366, 0.9789969)
-bones/10/rotation = Quaternion(-0.42012057, -0.01965448, -0.00959336, 0.90720475)
-bones/11/rotation = Quaternion(-0.32299876, -0.0014355504, 0.026032925, 0.94604015)
-bones/12/position = Vector3(0.014907222, 0.11509956, 1.7706377e-06)
-bones/12/rotation = Quaternion(0.9999178, -0.012828225, 1.660913e-05, -2.419283e-07)
-bones/13/rotation = Quaternion(-0.2681538, -0.008861056, -0.19143414, 0.94412297)
-bones/14/rotation = Quaternion(-0.050045356, -0.0030603677, -0.06930798, 0.9963346)
-bones/15/rotation = Quaternion(0.0074919546, 0.004549794, -0.105566755, 0.9943736)
-bones/16/rotation = Quaternion(-0.1162339, 0.003371601, 0.1798644, 0.9767943)
-bones/17/scale = Vector3(0.9999998, 0.99468714, 1)
-bones/20/position = Vector3(0.02423761, 0.7049884, -0.052558653)
-bones/20/rotation = Quaternion(-0.46029148, 2.1166053e-07, 1.09742096e-07, 0.8877679)
-bones/22/rotation = Quaternion(-0.35380563, -0.54685813, -0.096761346, 0.75259894)
-bones/23/rotation = Quaternion(-0.043903578, -0.030854573, 0.00050339504, 0.99855906)
-bones/24/rotation = Quaternion(-0.34315258, 0.5482917, 0.087739386, 0.75757796)
-bones/25/rotation = Quaternion(-0.023408595, 0.025877101, 0.003536787, 0.9993848)
-bones/26/scale = Vector3(0.7000003, 0.69999963, 1.0000002)
-bones/27/scale = Vector3(0.7000004, 0.69999975, 0.99999994)
-bones/31/rotation = Quaternion(-0.16341308, 0.0019131487, -0.029266685, 0.9861217)
-bones/33/rotation = Quaternion(0.16067763, -0.08010638, 0.31294265, 0.9326482)
-bones/34/rotation = Quaternion(-0.35983112, 0.07975005, -0.060924243, 0.9276043)
-bones/35/rotation = Quaternion(-0.3116965, 0.21780856, -0.13190085, 0.91542715)
-bones/37/rotation = Quaternion(0.018552398, 0.21696518, -0.3014048, 0.928298)
-bones/38/rotation = Quaternion(-0.32864437, -0.08076124, 0.055643417, 0.9393478)
-bones/39/rotation = Quaternion(-0.22190736, -0.2198156, 0.12171747, 0.94213754)
+bones/3/position = Vector3(2.813522e-09, 0.56771016, -0.39460692)
+bones/4/rotation = Quaternion(0.6479224, 0.022857865, -0.018230937, 0.76114506)
+bones/5/rotation = Quaternion(0.34216687, -0.0032955837, 0.06287908, 0.93752724)
+bones/6/rotation = Quaternion(-0.43589666, 0.019489754, 0.009952587, 0.8997306)
+bones/8/rotation = Quaternion(0.7961065, -0.016624685, 0.013919526, 0.604768)
+bones/9/rotation = Quaternion(0.20261092, -0.0057242056, -0.038832463, 0.97847235)
+bones/10/rotation = Quaternion(-0.43390578, -0.01950085, -0.009902548, 0.9006928)
+bones/11/rotation = Quaternion(-0.3230049, -0.0010425731, 0.025845079, 0.9460438)
+bones/12/position = Vector3(-0.004572708, 0.11641286, 1.114997e-06)
+bones/12/rotation = Quaternion(0.9997422, -0.022708615, 2.00846e-05, 9.808734e-07)
+bones/13/rotation = Quaternion(-0.29972422, 0.00064530224, 0.07279067, 0.9512447)
+bones/14/rotation = Quaternion(-0.042622223, -0.00029762273, 0.11094562, 0.99291205)
+bones/15/rotation = Quaternion(0.036721144, -0.010850736, 0.25176406, 0.9670308)
+bones/16/rotation = Quaternion(-0.09166758, 0.0019122583, 0.1020136, 0.9905486)
+bones/17/scale = Vector3(0.9999998, 0.9955306, 1)
+bones/20/position = Vector3(0.02430216, 0.7050085, -0.048399974)
+bones/20/rotation = Quaternion(-0.461889, 2.1146266e-07, 1.10123e-07, 0.88693786)
+bones/22/rotation = Quaternion(-0.36709186, -0.37729615, -0.17269947, 0.832506)
+bones/23/rotation = Quaternion(-0.035640597, -0.039802313, -0.0012377562, 0.99857104)
+bones/24/rotation = Quaternion(-0.3413191, 0.48035046, 0.136991, 0.79624)
+bones/25/rotation = Quaternion(-0.0038535353, 0.014622086, 0.01427284, 0.9997839)
+bones/26/scale = Vector3(0.7000002, 0.6999998, 1.0000002)
+bones/27/scale = Vector3(0.7000003, 0.6999998, 0.99999994)
+bones/31/rotation = Quaternion(-0.16062146, 0.0019104724, -0.029244645, 0.9865809)
+bones/33/rotation = Quaternion(0.15786734, -0.07892457, 0.31441227, 0.9327346)
+bones/34/rotation = Quaternion(-0.38714537, 0.07877871, -0.06554896, 0.9163055)
+bones/35/rotation = Quaternion(-0.29998952, 0.22054741, -0.12601714, 0.91950256)
+bones/37/rotation = Quaternion(0.014793751, 0.21756124, -0.305696, 0.92682153)
+bones/38/rotation = Quaternion(-0.34065893, -0.080384575, 0.05767763, 0.934967)
+bones/39/rotation = Quaternion(-0.21194309, -0.2244808, 0.116550565, 0.9439834)
 
 [node name="Kindling" parent="Creature/FoxModel/SlopeTilt/Sketchfab_model/8e01c080785b49608fd43924e5ed057b_fbx/Object_2/RootNode/Animal_3075_Rig/Object_6/Skeleton3D" index="0" unique_id=1216205753]
-transform = Transform3D(0.99998766, 0.0020547244, 0.004522673, 0.0048002712, -0.16542682, -0.9862102, -0.0012782189, 0.9862198, -0.16543457, 0.024511697, 0.6298353, 0.5017312)
+transform = Transform3D(0.99998766, 0.0020547244, 0.004522673, 0.004795638, -0.16187492, -0.98679954, -0.0012954938, 0.9868091, -0.16188264, 0.024576245, 0.62694246, 0.50161403)
 
 [editable path="Creature"]
 [editable path="Creature/FoxModel/SlopeTilt"]

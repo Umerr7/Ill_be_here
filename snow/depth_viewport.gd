@@ -6,7 +6,7 @@ var previous_frame_texture: Texture2D
 var cur_frame: Texture2D
 var prev_frame: Texture2D
 
-@export var fill_speed: float = 0.1
+@export var fill_speed: float = 0.2
 
 @onready var DEPTH_CAMERA: depth_camera = $DepthCamera
 @onready var DEPTH_MESH: MeshInstance3D = $DepthCamera/DepthMesh

@@ -5,10 +5,10 @@ uniform float fill_amount = 0.0;
 uniform vec2 snap_offset;
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
 uniform sampler2D previous_frame_texture : source_color, hint_default_black, filter_linear;
-
+uniform int NUM_SAMPLES = 8;
 
 vec4 texture_gaussian_blur(sampler2D p_sampler, vec2 p_uv) {
-	const int NUM_SAMPLES = 8;
+	
 	const float GAUSSIAN_SIGMA = 1.5;
 
 	vec2 dx = dFdx(p_uv);
